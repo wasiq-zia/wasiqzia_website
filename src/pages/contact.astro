@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+
+const description = `Contact ${profile.name} — ${profile.links.email}`;
+---
+
+<BaseLayout title="Contact" description={description} narrow>
+  <article class="contact">
+    <header class="contact__header">
+      <p class="mono-label">Contact</p>
+      <h1>Get in touch</h1>
+      <p class="contact__lede">
+        Email is the direct line. No form — write when you have something concrete.
+      </p>
+    </header>
+
+    <dl class="contact__list">
+      <div class="contact__row">
+        <dt class="mono-label">Email</dt>
+        <dd>
+          <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
+        </dd>
+      </div>
+      <div class="contact__row">
+        <dt class="mono-label">LinkedIn</dt>
+        <dd>
+          <a href={profile.links.linkedin} rel="noopener noreferrer" target="_blank"
+            >{profile.links.linkedinLabel}</a
+          >
+        </dd>
+      </div>
+      <div class="contact__row">
+        <dt class="mono-label">Location</dt>
+        <dd>{profile.location}</dd>
+      </div>
+    </dl>
+  </article>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .contact__header h1 {
+    font-size: var(--text-xl);
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .contact__lede {
+    margin: 0;
+    color: var(--color-ink-muted);
+    max-width: 32rem;
+  }
+
+  .contact__list {
+    margin: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .contact__row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .contact__row dt {
+    margin: 0;
+  }
+
+  .contact__row dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  @media (max-width: 480px) {
+    .contact__row {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>

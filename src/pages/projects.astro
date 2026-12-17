@@ -1,0 +1,127 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { projects } from "../data/projects";
+
+const description = "Open-source and free-to-use tools by Wasiq Zia.";
+const hasProjects = projects.length > 0;
+---
+
+<BaseLayout title="Projects" description={description} narrow>
+  <article class="projects">
+    <header class="projects__header">
+      <p class="mono-label">Projects</p>
+      <h1>Open tools</h1>
+      <p class="projects__lede">
+        Free, open projects and utilities will live here — each entry is one data row,
+        ready to grow without redesigning the site.
+      </p>
+    </header>
+
+    {
+      hasProjects ? (
+        <ul class="projects__list">
+          {projects.map((project) => (
+            <li class="projects__item">
+              <div class="projects__item-top">
+                <h2 class="projects__title">
+                  <a href={project.href}>{project.title}</a>
+                </h2>
+                <span class="mono-label projects__status">{project.status}</span>
+              </div>
+              <p class="projects__summary">{project.summary}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="projects__empty" role="status">
+          <p class="mono-label">Shelf ready</p>
+          <p class="projects__empty-copy">
+            Open-source tools will appear here. The quiz host and other apps land in a
+            later pass.
+          </p>
+        </div>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .projects__header h1 {
+    font-size: var(--text-xl);
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .projects__lede {
+    margin: 0;
+    color: var(--color-ink-muted);
+    max-width: 36rem;
+  }
+
+  .projects__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .projects__item {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .projects__item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+
+  .projects__title {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  .projects__title a {
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid transparent;
+  }
+
+  .projects__title a:hover {
+    color: var(--color-copper-deep);
+    border-bottom-color: var(--color-copper);
+  }
+
+  .projects__status {
+    color: var(--color-copper-deep);
+  }
+
+  .projects__summary {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    max-width: 36rem;
+  }
+
+  .projects__empty {
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: var(--space-6);
+  }
+
+  .projects__empty-copy {
+    margin: var(--space-3) 0 0;
+    color: var(--color-ink-muted);
+    max-width: 32rem;
+  }
+</style>

@@ -1,0 +1,223 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+
+const supporting = profile.summary[0];
+const description = `${profile.name} — ${profile.roleLine}`;
+---
+
+<BaseLayout title={profile.name} description={description}>
+  <article class="home">
+    <section class="hero" aria-labelledby="hero-name">
+      <p class="mono-label hero__locale">{profile.location}</p>
+      <h1 id="hero-name" class="hero__name">{profile.name}</h1>
+      <p class="hero__role">{profile.roleLine}</p>
+      <p class="hero__support">{supporting}</p>
+      <div class="hero__rule" aria-hidden="true"></div>
+      <p class="hero__cta">
+        <a href="/projects">Projects</a>
+        <span class="hero__sep" aria-hidden="true">·</span>
+        <a href="/contact">Contact</a>
+        <span class="hero__sep" aria-hidden="true">·</span>
+        <a href={profile.links.linkedin} rel="noopener noreferrer" target="_blank"
+          >LinkedIn</a
+        >
+      </p>
+    </section>
+
+    <section class="focus" aria-labelledby="focus-heading">
+      <h2 id="focus-heading" class="mono-label section-label">Focus</h2>
+      <ul class="focus__list">
+        {
+          profile.focusAreas.map((area) => (
+            <li>{area}</li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="work" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="mono-label section-label">Selected work</h2>
+      <ol class="work__list">
+        {
+          profile.highlights.map((item) => (
+            <li class="work__item">
+              <div class="work__meta">
+                <span class="work__period mono-label">{item.period}</span>
+                <h3 class="work__title">{item.title}</h3>
+              </div>
+              <p class="work__detail">{item.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="work__more">
+        <a href="/about">Full background on the About page</a>
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .home {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    max-width: var(--measure-wide);
+  }
+
+  .hero {
+    max-width: var(--measure);
+    animation: hero-in 0.7s ease-out both;
+  }
+
+  .hero__locale {
+    margin: 0 0 var(--space-3);
+  }
+
+  .hero__name {
+    font-size: var(--text-display);
+    margin: 0 0 var(--space-4);
+  }
+
+  .hero__role {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .hero__support {
+    margin: 0;
+    color: var(--color-ink-muted);
+    max-width: 36rem;
+  }
+
+  .hero__rule {
+    width: 3rem;
+    height: 2px;
+    margin: var(--space-6) 0;
+    background: var(--color-copper);
+    transform-origin: left center;
+    animation: rule-in 0.6s ease-out 0.25s both;
+  }
+
+  .hero__cta {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .hero__cta a {
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-copper) 45%, transparent);
+  }
+
+  .hero__cta a:hover {
+    border-bottom-color: var(--color-copper);
+  }
+
+  .hero__sep {
+    margin-inline: var(--space-2);
+    color: var(--color-ink-faint);
+  }
+
+  .section-label {
+    margin: 0 0 var(--space-4);
+  }
+
+  .focus__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--space-2) var(--space-6);
+    border-top: 1px solid var(--color-line);
+    padding-top: var(--space-4);
+  }
+
+  .focus__list li {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    padding-left: var(--space-3);
+    border-left: 2px solid var(--color-copper);
+  }
+
+  .work__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .work__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 720px) {
+    .work__item {
+      grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 1.4fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+  }
+
+  .work__period {
+    display: block;
+    margin-bottom: var(--space-2);
+  }
+
+  .work__title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .work__detail {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .work__more {
+    margin: var(--space-5) 0 0;
+    font-size: var(--text-sm);
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.6rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes rule-in {
+    from {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+    to {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero,
+    .hero__rule {
+      animation: none;
+    }
+  }
+</style>

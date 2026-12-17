@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/profile";
+
+const description = `Background — ${profile.name}, design verification and EDA.`;
+---
+
+<BaseLayout title="About" description={description} narrow>
+  <article class="about">
+    <header class="about__header">
+      <p class="mono-label">About</p>
+      <h1>Background</h1>
+      <p class="about__lede">
+        A career built where protocol silicon meets the software that verifies it —
+        product ownership, methodology, and hands-on block-to-system sign-off.
+      </p>
+    </header>
+
+    <section class="about__section" aria-labelledby="arc-heading">
+      <h2 id="arc-heading" class="mono-label section-label">Career arc</h2>
+      <div class="about__prose">
+        {
+          profile.summary.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="about__section" aria-labelledby="edu-heading">
+      <h2 id="edu-heading" class="mono-label section-label">Education</h2>
+      <ul class="about__list">
+        {
+          profile.education.map((item) => (
+            <li>
+              <div class="about__item-meta">
+                <span class="mono-label">{item.period}</span>
+                <h3>{item.title}</h3>
+              </div>
+              <p>{item.detail}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="about__section" aria-labelledby="notes-heading">
+      <h2 id="notes-heading" class="mono-label section-label">Also</h2>
+      <ul class="about__notes">
+        <li>
+          Leadership spans product ownership for USB, HDMI, automotive VIP suites, and
+          Wi‑Fi verification IP, plus architecture of Cadence metric-driven verification
+          testsuite solutions.
+        </li>
+        <li>
+          Contributor to the USB4 standard; talks at DVCon India, IEEE‑SA automotive
+          Ethernet events, and the Ethernet Technology Summit.
+        </li>
+        <li>
+          Based in {profile.location}. Reachable via
+          <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
+          or
+          <a href={profile.links.linkedin} rel="noopener noreferrer" target="_blank"
+            >LinkedIn</a
+          >.
+        </li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+
+  .about__header h1 {
+    font-size: var(--text-xl);
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .about__lede {
+    margin: 0;
+    font-size: var(--text-lg);
+    color: var(--color-ink-muted);
+    max-width: 36rem;
+  }
+
+  .section-label {
+    margin: 0 0 var(--space-4);
+  }
+
+  .about__section {
+    border-top: 1px solid var(--color-line);
+    padding-top: var(--space-5);
+  }
+
+  .about__prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .about__prose p {
+    margin: 0;
+    color: var(--color-ink-muted);
+  }
+
+  .about__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .about__list h3 {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  .about__list p {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .about__notes {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--color-ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .about__notes li::marker {
+    color: var(--color-copper);
+  }
+</style>
