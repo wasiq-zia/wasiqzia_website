@@ -1,0 +1,250 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const description =
+  "Quiz Host — offline quiz platform. Customize event name, logo, school, questions, and teams.";
+---
+
+<BaseLayout title="Quiz Host" description={description} narrow>
+  <article class="quiz-doc">
+    <header class="quiz-doc__header">
+      <p class="mono-label">Projects</p>
+      <h1>Quiz Host</h1>
+      <p class="quiz-doc__lede">
+        An offline quiz host for a laptop or projector. No install and no internet on quiz
+        night. Brand it for your school or organization, load your paper, and run.
+      </p>
+      <p class="quiz-doc__cta">
+        <a class="quiz-doc__btn" href="/projects/quiz/app/">Open demo</a>
+        <a class="quiz-doc__btn quiz-doc__btn--ghost" href="/projects/quiz/quiz-host.zip"
+          >Download zip</a
+        >
+      </p>
+    </header>
+
+    <section class="quiz-doc__section" aria-labelledby="use-heading">
+      <h2 id="use-heading" class="mono-label section-label">How to use</h2>
+      <ol class="quiz-doc__steps">
+        <li>Download the zip and unzip it on a laptop or pen drive.</li>
+        <li>
+          Edit the text files under <code>data/</code> (name, subtitle, logo, questions,
+          teams).
+        </li>
+        <li>
+          On Windows, double-click <code>Start Quiz.bat</code>. On Linux, run
+          <code>bash "Start Quiz.sh"</code>. The launcher rebuilds <code>data/pack.js</code>
+          and opens the quiz — run it again after every edit.
+        </li>
+        <li>Use <strong>Questions</strong>, <strong>Scoreboard</strong>, and <strong>Results</strong> at the top.</li>
+      </ol>
+      <p class="quiz-doc__note">
+        Do not edit <code>data/pack.js</code> by hand. The launcher rewrites it. The demo
+        on this site uses the same placeholder branding as the zip — never a past event’s
+        paper.
+      </p>
+    </section>
+
+    <section class="quiz-doc__section" aria-labelledby="banner-heading">
+      <h2 id="banner-heading" class="mono-label section-label">Event name, school, logo</h2>
+      <p>
+        Three optional one-line files set the banner. Lines starting with <code>#</code> are
+        ignored.
+      </p>
+      <table class="quiz-doc__table">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Sets</th>
+            <th>If blank</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>data/quiz_name.txt</code></td>
+            <td>Large event name</td>
+            <td>Quiz Dashboard</td>
+          </tr>
+          <tr>
+            <td><code>data/subtitle.txt</code></td>
+            <td>School / organization line</td>
+            <td>Inter School Quiz</td>
+          </tr>
+          <tr>
+            <td><code>data/logo.txt</code></td>
+            <td>Relative path to a <code>.png</code> / <code>.jpg</code></td>
+            <td>Default gold Q</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre class="quiz-doc__code"><code># data/logo.txt — path relative to the quiz folder
+media/logo.png</code></pre>
+    </section>
+
+    <section class="quiz-doc__section" aria-labelledby="q-heading">
+      <h2 id="q-heading" class="mono-label section-label">Questions and teams</h2>
+      <p>
+        Edit <code>data/questions.txt</code> and <code>data/teams.txt</code>. Annotated
+        blanks ship as <code>questions.template.txt</code> and
+        <code>teams.template.txt</code>. Header defaults, rounds (<code>text</code>,
+        <code>audio</code>, <code>image</code>, <code>video</code>), and media under
+        <code>media/</code> are documented in those templates.
+      </p>
+      <pre class="quiz-doc__code"><code>title: Inter-School Quiz
+default_time: 30
+direct_points: 10
+pass_points: 5
+
+[round]
+name: Science
+type: text
+
+[question]
+text: What is the chemical symbol for gold?
+answer: Au</code></pre>
+    </section>
+
+    <section class="quiz-doc__section" aria-labelledby="offline-heading">
+      <h2 id="offline-heading" class="mono-label section-label">Offline package</h2>
+      <p>
+        The zip is self-contained: engine, CSS, launchers, editable <code>data/</code>, and
+        <code>media/</code> folders. Copy it to a pen drive, customize, and run the
+        launcher on the host machine. Sessions can be saved as JSON and loaded on another
+        computer.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .quiz-doc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+
+  .quiz-doc__header h1 {
+    font-size: var(--text-xl);
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .quiz-doc__lede {
+    margin: 0 0 var(--space-5);
+    color: var(--color-ink-muted);
+    max-width: 36rem;
+  }
+
+  .quiz-doc__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .quiz-doc__btn {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--color-bg-elevated);
+    background: var(--color-ink);
+    border: 1px solid var(--color-ink);
+  }
+
+  .quiz-doc__btn:hover {
+    color: var(--color-bg-elevated);
+    background: var(--color-copper-deep);
+    border-color: var(--color-copper-deep);
+  }
+
+  .quiz-doc__btn--ghost {
+    color: var(--color-ink);
+    background: transparent;
+  }
+
+  .quiz-doc__btn--ghost:hover {
+    color: var(--color-copper-deep);
+    background: var(--color-copper-soft);
+    border-color: var(--color-copper);
+  }
+
+  .section-label {
+    margin: 0 0 var(--space-4);
+  }
+
+  .quiz-doc__section {
+    border-top: 1px solid var(--color-line);
+    padding-top: var(--space-5);
+  }
+
+  .quiz-doc__section > p {
+    color: var(--color-ink-muted);
+    max-width: 40rem;
+  }
+
+  .quiz-doc__steps {
+    margin: 0 0 var(--space-4);
+    padding-left: 1.2rem;
+    color: var(--color-ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .quiz-doc__steps li::marker {
+    color: var(--color-copper);
+  }
+
+  .quiz-doc__note {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-faint);
+    max-width: 40rem;
+  }
+
+  .quiz-doc__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    margin: var(--space-4) 0;
+  }
+
+  .quiz-doc__table th,
+  .quiz-doc__table td {
+    text-align: left;
+    padding: var(--space-2) var(--space-3) var(--space-2) 0;
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: top;
+  }
+
+  .quiz-doc__table th {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  .quiz-doc__code {
+    margin: var(--space-4) 0 0;
+    padding: var(--space-4);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-line);
+    color: var(--color-ink-muted);
+  }
+
+  .quiz-doc__code code {
+    font-family: inherit;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+</style>

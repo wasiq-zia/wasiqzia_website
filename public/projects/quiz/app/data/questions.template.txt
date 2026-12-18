@@ -1,0 +1,75 @@
+# Quiz question template
+# -----------------------------
+# Copy this file to data/questions.txt, then run Start Quiz.bat.
+# Lines starting with # are comments. Blank lines are ignored.
+# Each setting is a single line: key: value
+# Split only on the first colon, so question text may contain colons.
+#
+# Scores, in order of precedence: question, then round, then the defaults below.
+# direct_points  — points for a correct direct answer
+# pass_points    — points for a correct answer on a pass
+# time           — timer length in seconds
+# default_time   — same as time, used only in the header defaults
+#
+# Round type is one of: text, audio, image, video
+# media paths are relative to the media folder on this pen drive:
+#   audio/clip.mp3
+#   images/photo.jpg
+#   video/clip.mp4
+# Put the files in media/audio, media/images, and media/video.
+
+title: Inter-School Quiz
+default_time: 30
+direct_points: 10
+pass_points: 5
+
+[round]
+name: General Round
+type: text
+time: 30
+direct_points: 10
+pass_points: 5
+
+[question]
+text: What is the hardest natural substance on Earth?
+answer: Diamond
+
+[question]
+text: Which planet is known as the Red Planet?
+answer: Mars
+time: 20
+
+[round]
+name: Audio Round
+type: audio
+time: 45
+direct_points: 10
+pass_points: 5
+
+[question]
+text: Name the piece being played.
+answer: Example answer
+media: audio/clip.mp3
+
+[round]
+name: Visual Round
+type: image
+time: 30
+
+[question]
+text: Identify this picture.
+answer: Example answer
+media: images/photo.jpg
+media: images/another.jpg
+direct_points: 15
+pass_points: 5
+
+[round]
+name: Video Round
+type: video
+time: 40
+
+[question]
+text: Watch the clip and answer the question.
+answer: Example answer
+media: video/clip.mp4

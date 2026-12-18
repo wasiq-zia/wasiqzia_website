@@ -1,0 +1,24 @@
+# Team list template
+# -----------------------------
+# Copy this file to data/teams.txt, then run Start Quiz.bat.
+# Lines starting with # are comments. Blank lines are ignored.
+# Each setting is a single line: key: value
+#
+# One [team] block per team.
+# name     — team name, required. Longer than 100 characters is kept as the first 100.
+# school   — school name, optional
+# members  — one line per person. Repeat the key for each member.
+#
+# You can still type or edit teams on the setup screen after this file loads.
+# Load teams file on that screen reads a text file without running Start Quiz.bat.
+
+[team]
+name: North House
+school: North High
+members: Asha Rao
+members: Ben Cole
+
+[team]
+name: The School of the Ancient and Honourable Quizmasters
+school: Ancient Academy
+members: Rafi Khan

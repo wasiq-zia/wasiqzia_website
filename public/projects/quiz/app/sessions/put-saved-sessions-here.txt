@@ -1,0 +1,2 @@
+Save a session from the quiz host and choose this folder when the save dialog opens.
+The file is a backup of teams, awards, and scores. Load it from the top bar if you move to another computer.

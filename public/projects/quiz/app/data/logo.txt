@@ -1,0 +1,3 @@
+# Optional. One relative path to a .png, .jpg, or .jpeg.
+# Example: media/logo.png
+# Leave blank to keep the default gold Q.

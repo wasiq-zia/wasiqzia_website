@@ -1,0 +1,2 @@
+# Optional rules text shown in the host UI.
+# Replace with your event rules.
